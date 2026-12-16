@@ -30,18 +30,22 @@ jobs:
 
       - name: Install backend dependencies
         run: npm ci --prefix backend
-
+        
   test:
     needs: install
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        node-version: [22.x, 24.x, 26.x]
+
     steps:
       - uses: actions/checkout@v3
 
-      - name: Set up Node.js
+      - name: Use Node.js ${{ matrix.node-version }}
         uses: actions/setup-node@v3
         with:
-          node-version: '18'
+          node-version: ${{ matrix.node-version }}
 
       - name: Cache dependencies
         uses: actions/cache@v3
